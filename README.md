@@ -39,3 +39,30 @@ Everything eventually gets outdated. At the time of creation the versions are,
 * webpack 5.24.2
 * webpack-cli 4.5.0
 * Material 10.0.0
+
+## Running on modern Node.js (v17+)
+
+This project was built against Node v15. Running it on Node v17+ requires two workarounds:
+
+1. **OpenSSL legacy provider** — webpack 5.24 uses a hashing algorithm removed in OpenSSL 3. Set the env var before any npm script.
+2. **postcss 8.4** — older postcss didn't expose `./package.json` in its `exports` field, which Node v17+ enforces strictly. This is already pinned in `package.json`.
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Development server
+
+```bash
+NODE_OPTIONS=--openssl-legacy-provider npm start
+```
+
+### Production build
+
+```bash
+NODE_OPTIONS=--openssl-legacy-provider npm run build:prod
+```
+
+Output goes to `dist/`.
